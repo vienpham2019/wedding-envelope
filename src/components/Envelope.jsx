@@ -162,8 +162,7 @@ export default function Envelope() {
     CARD_START_TOP + (CARD_END_TOP - CARD_START_TOP) * cardProgress;
 
   return (
-    <button
-      type="button"
+    <div
       onClick={handleClick}
       disabled={isAnimating || isOpened}
       aria-label={isOpened ? "Close invitation" : "Open invitation"}
@@ -227,6 +226,6 @@ export default function Envelope() {
         )}
       </div>
       <OpenInvitationButton />
-    </button>
+    </div>
   );
 }

@@ -1,24 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-
+import {
+  MdMusicNote,
+  MdPause,
+  MdPlayArrow,
+  MdQueueMusic,
+  MdRepeat,
+  MdShuffle,
+  MdSkipNext,
+  MdSkipPrevious,
+  MdVolumeOff,
+  MdVolumeUp,
+  MdClose,
+} from "react-icons/md";
 import weddingMusic1 from "../../assets/ngay dau tien.mp3";
 import weddingMusic2 from "../../assets/Ánh Nắng Của Anh.mp3";
 import weddingMusic3 from "../../assets/le-duong.mp3";
 import weddingMusic4 from "../../assets/Shane Filan  Beautiful In White.mp3";
 import weddingMusic5 from "../../assets/Dan  Shay Justin Bieber.mp3";
 import weddingMusic6 from "../../assets/ta la cua nhau.mp3";
-import buttonFlower from "../../images/MusicButtonFlower.png";
-import CircularMusicVisualizer from "./CircularMusicVisualizer";
-
-import {
-  MdMusicNote,
-  MdMusicOff,
-  MdChevronLeft,
-  MdChevronRight,
-  MdPlayArrow,
-  MdPause,
-} from "react-icons/md";
-
-// Add your songs here
 const songs = [
   {
     id: 1,
@@ -58,49 +57,74 @@ const songs = [
   },
 ];
 
+const formatTime = (seconds) => {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+  return `${minutes}:${String(remaining).padStart(2, "0")}`;
+};
+
+const iconButton =
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-200 hover:bg-[#C9924D]/15 active:scale-90";
+
 export default function WeddingMusicPlayer() {
-  const audioRef = useRef(null);
-  const audioContextRef = useRef(null);
-  const analyserRef = useRef(null);
-  const playerRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
+  const [playlistOpen, setPlaylistOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [isFirstPlaying, setIsFirstPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.65);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [shuffle, setShuffle] = useState(false);
+  const [repeat, setRepeat] = useState(false);
   const [analyser, setAnalyser] = useState(null);
-  const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [selectedSong, setSelectedSong] = useState(0);
-  useEffect(() => {
-    if (!isPanelOpen) return;
 
-    const handleClickOutside = (event) => {
-      if (playerRef.current && !playerRef.current.contains(event.target)) {
-        setIsPanelOpen(false);
-      }
-    };
+  const audioRef = useRef(null);
+  const containerRef = useRef(null);
+  const shouldPlayRef = useRef(false);
+  const analyserRef = useRef(null);
+  const audioContextRef = useRef(null);
+  const isFirstPlayingRef = useRef(false);
+  const current = songs[selectedSong];
 
-    const handleEscape = (event) => {
-      if (event.key === "Escape") {
-        setIsPanelOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handleClickOutside);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("pointerdown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isPanelOpen]);
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.volume = 0.35;
+    audio.volume = volume;
+
+    const cleanup = () => {
+      document.removeEventListener("pointerdown", firstPlay);
+      document.removeEventListener("keydown", firstPlay);
+    };
+
+    const firstPlay = () => {
+      if (isFirstPlayingRef.current) return;
+
+      // Mark as handled immediately
+      isFirstPlayingRef.current = true;
+
+      // Remove listeners before starting playback
+      cleanup();
+
+      // Only start if audio is paused
+      if (audio.paused) {
+        void togglePlay();
+      }
+    };
+
+    // Wait for first user interaction if autoplay is blocked
+    document.addEventListener("pointerdown", firstPlay);
+    document.addEventListener("keydown", firstPlay);
 
     return () => {
       audio.pause();
+      cleanup();
 
       if (audioContextRef.current) {
         void audioContextRef.current.close().catch(() => {});
+        audioContextRef.current = null;
       }
     };
   }, []);
@@ -134,24 +158,12 @@ export default function WeddingMusicPlayer() {
     }
   };
 
-  const playNextSong = async () => {
+  const toggleSetVolume = (volumeVal) => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Move to next song, or return to first song
-    const nextIndex = (selectedSong + 1) % songs.length;
-
-    setSelectedSong(nextIndex);
-
-    audio.src = songs[nextIndex].src;
-    audio.load();
-
-    try {
-      await setupAudio();
-      await audio.play();
-    } catch (error) {
-      console.error("Failed to play next song:", error);
-    }
+    audio.volume = volumeVal;
+    setVolume(volumeVal);
   };
 
   const togglePlay = async () => {
@@ -170,7 +182,6 @@ export default function WeddingMusicPlayer() {
       console.error("Music playback failed:", error);
     }
   };
-
   const selectSong = async (index) => {
     const audio = audioRef.current;
     if (!audio || index === selectedSong) return;
@@ -193,184 +204,308 @@ export default function WeddingMusicPlayer() {
     }
   };
 
-  return (
-    <>
-      <audio
-        ref={audioRef}
-        src={songs[0].src}
-        preload="none"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onEnded={playNextSong}
-      />
+  const playNextSong = async () => {
+    // Move to next song, or return to first song
+    const nextIndex = shuffle
+      ? (selectedSong + 1 + Math.floor(Math.random() * (songs.length - 1))) %
+        songs.length
+      : (selectedSong + 1) % songs.length;
+    await loadAudio(nextIndex);
+  };
 
-      <div
-        ref={playerRef}
+  const playPrevSong = async () => {
+    const prevIndex = shuffle
+      ? (selectedSong + 1 + Math.floor(Math.random() * (songs.length - 1))) %
+        songs.length
+      : (selectedSong - 1 + songs.length) % songs.length;
+
+    await loadAudio(prevIndex);
+  };
+
+  const loadAudio = async (index) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    setSelectedSong(index);
+
+    audio.src = songs[index].src;
+    audio.load();
+
+    try {
+      await setupAudio();
+      await audio.play();
+    } catch (error) {
+      console.error("Failed to play song:", error);
+    }
+  };
+
+  const seek = (event) => {
+    const value = Number(event.target.value);
+
+    if (audioRef.current) {
+      audioRef.current.currentTime = value;
+      setTime(value);
+    }
+  };
+
+  const progress = (
+    <input
+      type="range"
+      min="0"
+      max={duration || 100}
+      step="0.1"
+      value={time}
+      onChange={seek}
+      aria-label="Song progress"
+      className="h-1 min-w-0 flex-1 cursor-pointer accent-[#C9924D]"
+    />
+  );
+
+  const controls = (
+    <>
+      <button
+        type="button"
+        onClick={() => setShuffle((v) => !v)}
+        aria-label="Shuffle"
+        aria-pressed={shuffle}
+        className={`${iconButton} ${shuffle ? "text-[#C9924D]  inset-shadow-sm inset-shadow-[#C9924D]" : "shadow-sm shadow-gray-400"}`}
+      >
+        <MdShuffle size={21} />
+      </button>
+
+      <button
+        type="button"
+        onClick={playPrevSong}
+        aria-label="Previous song"
+        className={iconButton}
+      >
+        <MdSkipPrevious size={26} />
+      </button>
+
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={playing ? "Pause" : "Play"}
         className="
-          fixed bottom-5 left-5 z-[9999]
-          flex items-end gap-3
+          flex h-12 w-12 shrink-0 items-center justify-center
+          rounded-full bg-gradient-to-b
+          from-[#E6B36D] to-[#A96D20]
+          text-white shadow-[0_4px_12px_rgba(169,109,32,0.3)]
+          transition-transform duration-200
+          hover:scale-105 active:scale-95
         "
       >
-        {/* Music button + playlist toggle */}
-        <div className="relative shrink-0">
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={isPlaying ? "Pause music" : "Play music"}
-            aria-pressed={isPlaying}
-            className="
-              relative flex h-[44px] w-[44px]
-              cursor-pointer items-center justify-center
-              rounded-full border-[3px] border-[#C9924D]
-              bg-gradient-to-b from-[#FDF2DD] to-[#F1C58C]
-              text-[#956323]
-              shadow-[0_5px_18px_rgba(99,67,32,0.28)]
-              transition-transform duration-300
-              hover:scale-105
-              sm:h-[76px] sm:w-[76px]
-            "
-          >
-            {isPlaying && (
-              <CircularMusicVisualizer
-                analyser={analyser}
-                isPlaying={isPlaying}
-              />
-            )}
+        {playing ? <MdPause size={28} /> : <MdPlayArrow size={28} />}
+      </button>
 
-            <span className="relative z-10 text-[18px] sm:text-[28px]">
-              {isPlaying ? <MdMusicNote /> : <MdMusicOff />}
-            </span>
+      <button
+        type="button"
+        onClick={playNextSong}
+        aria-label="Next song"
+        className={iconButton}
+      >
+        <MdSkipNext size={26} />
+      </button>
 
-            <img
-              src={buttonFlower}
-              alt=""
-              className="
-                pointer-events-none absolute
-                -bottom-3 -left-4 z-20
-                w-[45px] sm:w-[55px]
-              "
-            />
-          </button>
+      <button
+        type="button"
+        onClick={() => setRepeat((v) => !v)}
+        aria-label="Repeat current song"
+        aria-pressed={repeat}
+        className={`${iconButton} ${repeat ? "text-[#C9924D] inset-shadow-sm inset-shadow-[#C9924D]" : "shadow-sm shadow-gray-400"}`}
+      >
+        <MdRepeat size={21} />
+      </button>
+    </>
+  );
 
-          {/* Small button to open/close playlist */}
-          <button
-            type="button"
-            onClick={() => setIsPanelOpen((prev) => !prev)}
-            aria-label={isPanelOpen ? "Close playlist" : "Open playlist"}
-            aria-expanded={isPanelOpen}
-            className="
-              absolute -top-2 -right-2 z-2
-              flex w-6 h-6 xl:h-10 xl:w-10 cursor-pointer
-              items-center justify-center
-              rounded-full border border-[#C9924D]
-              bg-[#FFF8EB] text-[#956323]
-              shadow-sm transition-transform
-              hover:scale-110
-            "
-          >
-            {isPanelOpen ? (
-              <MdChevronRight size={17} />
-            ) : (
-              <MdChevronLeft size={17} />
-            )}
-          </button>
-        </div>
-        {/* Song selection panel */}
-        <div
+  return (
+    <div
+      ref={containerRef}
+      className="fixed bottom-5 left-3 z-50 sm:bottom-8 sm:left-6"
+    >
+      <audio
+        ref={audioRef}
+        preload="auto"
+        autoPlay
+        src={current.src}
+        onPlay={(e) => {
+          setPlaying(true);
+        }}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => {
+          setDuration(e.currentTarget.duration);
+        }}
+        onEnded={async () =>
+          repeat ? await loadAudio(selectedSong) : await playNextSong()
+        }
+      />
+
+      {/* Main player */}
+      <div
+        className={`
+          relative overflow-hidden
+          border border-[#C9924D]/70
+         bg-gradient-to-r from-[#FFF8EB] to-[#EAC99A]
+          text-[#956323]
+          ring-1 ring-white/70
+         rounded-[2rem]
+         shadow-lg
+        `}
+      >
+        {/* Collapsed button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Expand music player"
+          aria-expanded={isOpen}
           className={`
-            origin-right overflow-hidden
-            transition-all duration-300 ease-in-out
-            ${
-              isPanelOpen
-                ? "w-[220px] opacity-100 sm:w-[260px]"
-                : "w-0 opacity-0"
-            }
+            absolute z-20
+            flex items-center justify-center
+            transition-all duration-500
+
+            ${isOpen ? "hidden" : "left-0 top-0 w-full h-full"}
           `}
         >
+          <div className="flex flex-col items-center justify-center">
+            <MdMusicNote size={isOpen ? 25 : 32} />
+
+            {/* Mini music visualizer */}
+            {/* {!isOpen && (
+              <div className="mt-1 flex h-4 w-full items-end gap-[3px]">
+                {[7, 13, 9, 16, 11, 14, 8].map((height, i) => (
+                  <span
+                    key={i}
+                    className={`
+                      w-[3px] rounded-full bg-[#C9924D]
+                      origin-bottom
+                      ${
+                        playing
+                          ? "animate-[pulse_0.6s_ease-in-out_infinite_alternate]"
+                          : ""
+                      }
+                    `}
+                    style={{
+                      height,
+                      animationDelay: `${i * 90}ms`,
+                    }}
+                  />
+                ))}
+              </div>
+            )} */}
+          </div>
+        </button>
+
+        {/* Expanded content */}
+        <div>
+          {/* Tablet and desktop layout */}
           <div
             className="
-              rounded-2xl border border-[#C9924D]/60
-              bg-[#FFF8EB]/95
-              p-3 shadow-[0_8px_30px_rgba(99,67,32,0.18)]
-              backdrop-blur-md
+              h-full items-center
+              gap-3
+              grid
+              xl:gap-5
+              py-3 px-4
             "
           >
-            <div className="mb-2 flex items-center justify-between">
-              <span
-                className="
-                  text-xs font-semibold tracking-[0.12em]
-                  text-[#956323] uppercase
-                "
-              >
-                Wedding Playlist
-              </span>
-
-              <button
-                type="button"
-                onClick={() => setIsPanelOpen(false)}
-                className="cursor-pointer text-[#956323]"
-                aria-label="Close playlist"
-              >
-                <MdChevronLeft size={20} />
-              </button>
+            <div className="grid gap-2">
+              <div className="flex justify-between items-center gap-5">
+                {/* Song details */}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-serif text-lg italic">
+                    {current.title}
+                  </p>
+                  <p className="truncate text-xs">{current.artist}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPlaylistOpen((v) => !v)}
+                  aria-label="Toggle playlist"
+                  className="
+                shrink-0 rounded-xl
+                bg-[#fbecd7] shadow
+                cursor-pointer
+                p-2
+              "
+                >
+                  <MdQueueMusic size={22} />
+                </button>
+              </div>
+              <div className="flex items-center gap-2">
+                {progress}
+                <span className="whitespace-nowrap text-center text-[10px] w-[3.5rem]">
+                  {formatTime(time)} / {formatTime(duration)}
+                </span>
+              </div>
             </div>
 
-            <div className="max-h-[170px] wedding-scrollbar space-y-1 overflow-y-auto">
-              {songs.map((song, index) => (
+            <div className="flex gap-3">
+              <div className="flex shrink-0 items-center gap-1">{controls}</div>
+              <div className="h-10 w-px bg-[#C9924D]/40" />
+              {/* Volume: desktop */}
+              <div className="hidden items-center gap-2 xl:flex w-[8rem]">
                 <button
-                  key={song.id}
                   type="button"
-                  onClick={() => selectSong(index)}
-                  className={`
-                    flex w-full cursor-pointer items-center
-                    gap-3 rounded-xl px-3 py-2
-                    text-left transition-colors
-                    ${
-                      selectedSong === index
-                        ? "bg-[#F2DFC2]"
-                        : "hover:bg-[#F8EBD8]"
-                    }
-                  `}
+                  onClick={() => toggleSetVolume(volume === 0 ? 0.65 : 0)}
+                  aria-label="Mute or unmute"
                 >
-                  <span className="text-lg text-[#C9924D]">
-                    {selectedSong === index && isPlaying ? (
-                      <MdMusicNote />
-                    ) : (
-                      <MdPlayArrow />
-                    )}
-                  </span>
-
-                  <span className="min-w-0 flex-1">
-                    <span
-                      className="
-                        block truncate text-sm
-                        font-medium text-[#76522F]
-                      "
-                    >
-                      {song.title}
-                    </span>
-
-                    <span
-                      className="
-                        block truncate text-xs
-                        text-[#A48766]
-                      "
-                    >
-                      {song.artist}
-                    </span>
-                  </span>
-
-                  {selectedSong === index && isPlaying && (
-                    <span className="text-[#C9924D]">
-                      <MdPause size={16} />
-                    </span>
+                  {volume === 0 ? (
+                    <MdVolumeOff size={21} />
+                  ) : (
+                    <MdVolumeUp size={21} />
                   )}
                 </button>
-              ))}
+
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={volume}
+                  onChange={(e) => toggleSetVolume(Number(e.target.value))}
+                  className="w-16 accent-[#C9924D]"
+                  aria-label="Volume"
+                />
+
+                <span className="text-xs">{Math.round(volume * 100)}%</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </>
+
+      {/* Playlist */}
+      {isOpen && playlistOpen && (
+        <div
+          className="
+            absolute top-full left-0 mb-3
+            w-[min(340px,calc(100vw-24px))]
+            rounded-2xl
+            border border-[#C9924D]/60
+            bg-[#FFF8EB]/90
+            p-2 shadow-xl backdrop-blur-xl
+          "
+        >
+          {songs.map((song, i) => (
+            <button
+              key={song.src}
+              type="button"
+              onClick={() => selectSong(i)}
+              className={`
+                flex w-full flex-col rounded-xl
+                px-4 py-2 text-left
+                transition-colors hover:bg-[#EAC99A]/40
+                ${i === index ? "bg-[#EAC99A]/30" : ""}
+              `}
+            >
+              <span className="font-serif text-sm text-[#956323]">
+                {song.title}
+              </span>
+              <span className="text-xs text-[#956323]/70">{song.artist}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

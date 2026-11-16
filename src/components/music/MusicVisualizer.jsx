@@ -31,8 +31,9 @@ export default function MusicVisualizer({
         analyser.getByteFrequencyData(frequencyData);
       }
 
-      const gap = 4;
+      const gap = 5;
       const barWidth = (width - gap * (barCount - 1)) / barCount;
+      const center = (barCount - 1) / 2;
 
       for (let i = 0; i < barCount; i++) {
         let targetHeight = 4;
@@ -59,10 +60,12 @@ export default function MusicVisualizer({
         const x = i * (barWidth + gap);
         const y = (height - barHeight) / 2;
 
+        ctx.save();
+
         ctx.fillStyle = "#C9924D";
 
         ctx.beginPath();
-        ctx.roundRect(x, y, Math.max(1, barWidth), barHeight, 2);
+        ctx.roundRect(x, y, barWidth, barHeight, 20);
         ctx.fill();
       }
 
@@ -85,7 +88,7 @@ export default function MusicVisualizer({
       ref={canvasRef}
       width={200}
       height={50}
-      className="block h-[60px] w-[90%]"
+      className="block h-full w-full"
       role="img"
       aria-label="Live music visualizer"
     />

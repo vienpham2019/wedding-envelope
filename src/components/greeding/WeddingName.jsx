@@ -1,4 +1,4 @@
-import "../WeddingNames.css";
+import "./WeddingNames.css";
 
 export default function WeddingNames() {
   const fontFamily = "Arizonia, cursive";

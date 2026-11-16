@@ -1,14 +1,14 @@
 import WeddingBorder from "./WeddingBorder";
-import weddingBackground from "../images/wedding-background.png";
-import botanicalGold1 from "../images/botanicalGold1.png";
-import botanicalGold2 from "../images/botanicalGold2.png";
-import wreathFrameTopLeft from "../images/wreathFrameTopLeft.png";
-import wreathFrameBottomRight from "../images/wreathFrameBottomRight.png";
-import butterfly from "../images/Peach Butterfly with Golden Flight Trail.png";
-import paperSplash from "../images/Beige Watercolor Paper Splash.png";
-import stamp from "../images/Vintage Botanical Postage Stamp Duo.png";
+import weddingBackground from "../../images/wedding-background.png";
+import botanicalGold1 from "../../images/botanicalGold1.png";
+import botanicalGold2 from "../../images/botanicalGold2.png";
+import wreathFrameTopLeft from "../../images/wreathFrameTopLeft.png";
+import wreathFrameBottomRight from "../../images/wreathFrameBottomRight.png";
+import butterfly from "../../images/Peach Butterfly with Golden Flight Trail.png";
+import paperSplash from "../../images/Beige Watercolor Paper Splash.png";
+import stamp from "../../images/Vintage Botanical Postage Stamp Duo.png";
 import Envelope from "./Envelope";
-import HeartDivider from "./divider/HeartDivider";
+import HeartDivider from "../divider/HeartDivider";
 import WeddingNames from "./WeddingName";
 
 export default function GreedPage() {

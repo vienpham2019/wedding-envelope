@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import envelopeSprite from "../images/envelope-sprite.png";
-import invitationCard from "../images/Invitation-card.png";
+import envelopeSprite from "../../images/envelope-sprite.png";
+import invitationCard from "../../images/Invitation-card.png";
 
 const TOTAL_FRAMES = 20;
 const FRAME_WIDTH = 900;

@@ -7,6 +7,10 @@ import wreathFrameBottomRight from "../../images/wreathFrameBottomRight.png";
 import butterfly from "../../images/Peach Butterfly with Golden Flight Trail.png";
 import paperSplash from "../../images/Beige Watercolor Paper Splash.png";
 import stamp from "../../images/Vintage Botanical Postage Stamp Duo.png";
+import divider1 from "../../images/divider1.png";
+import divider2 from "../../images/divider2.png";
+import divider3 from "../../images/divider3.png";
+import divider4 from "../../images/divider4.png";
 import Envelope from "./Envelope";
 import HeartDivider from "../divider/HeartDivider";
 import WeddingNames from "./WeddingName";
@@ -98,20 +102,29 @@ export default function GreedPage() {
            xl:w-[600px]
               "
         >
-          <span className="font-[Judson] text-[0.6rem] uppercase tracking-[0.2em] md:text-[1rem] xl:text-[1.3rem]">
+          <span className="font-serif text-[0.6rem] uppercase tracking-[0.2em] md:text-[1rem] xl:text-[1.3rem]">
             Save The Date
           </span>
-          <HeartDivider width="1rem" maxWidth="15rem" color="#DCB685" />
+          <img
+            src={divider3}
+            alt="divider3"
+            className="w-[3rem] md:w-[10rem] xl:w-[20rem] opacity-55"
+          />
 
-          <h2 className="font-[benne] text-[1rem] uppercase tracking-wider md:text-[1.5rem] lg:text-[2rem] xl:text-[3rem]">
+          <h2 className="font-great-vibes text-[1.6rem] tracking-wider md:text-[2rem] lg:text-[3rem] xl:text-[4rem] w-max">
             Thiên Tâm
           </h2>
 
-          <p className="max-w-[30rem] font-[Judson] text-[0.6rem] italic leading-relaxed sm:text-[1rem] xl:text-[1.4rem]">
+          <p className="max-w-[30rem] font-serif text-[0.6rem] italic leading-relaxed sm:text-[1rem] xl:text-[1.4rem]">
             With love, we invite you
             <br />
             to celebrate with us
           </p>
+          <img
+            src={divider2}
+            alt="divider2"
+            className="w-[3rem] md:w-[8rem] xl:w-[15rem] opacity-55"
+          />
         </div>
 
         {/* Main Envelope Container */}
@@ -206,17 +219,21 @@ export default function GreedPage() {
            xl:w-[600px]
           relative  flex
           flex-col items-center justify-center
-          md:gap-2 text-center text-[#676f64]
+          md:gap-1 text-center text-[#676f64]
 
         "
         >
-          <span className="font-[Judson] text-[0.6rem] uppercase tracking-[0.2em] md:text-[1rem] xl:text-[1.3rem] xl:mb-3">
+          <span className="font-cormorant-garamond text-[0.6rem] uppercase tracking-[0.2em] md:text-[1rem] xl:text-[1.3rem] xl:mb-3">
             The Wedding Of
           </span>
 
           <WeddingNames />
-          <HeartDivider width="2rem md:1rem" maxWidth="15rem" color="#DCB685" />
-          <span className="font-Hurricane text-[1rem] tracking-[0.15em] md:text-[2rem] xl:text-[2.5rem] font-semibold">
+          <img
+            src={divider4}
+            alt="divider4"
+            className="w-[3rem] md:w-[8rem] xl:w-[20rem] opacity-55"
+          />
+          <span className="font-serif text-[1rem] tracking-[0.15em] md:text-[1.4rem] xl:text-[2.5rem] ">
             04.11.2027
           </span>
         </div>

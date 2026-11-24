@@ -1,7 +1,7 @@
 import "./WeddingNames.css";
 
 export default function WeddingNames() {
-  const fontFamily = "Arizonia, cursive";
+  const fontFamily = "Pinyon Script , cursive";
 
   return (
     <div className="w-full flex justify-center px-4">
@@ -26,7 +26,7 @@ export default function WeddingNames() {
         <g className="draw-name">
           <text
             x="50"
-            y="65"
+            y="75"
             textAnchor="start"
             fontFamily={fontFamily}
             fontSize="90"
@@ -49,8 +49,8 @@ export default function WeddingNames() {
         {/* Bottom: right */}
         <g className="draw-name draw-name-delay-2">
           <text
-            x="420"
-            y="235"
+            x="430"
+            y="225"
             textAnchor="end"
             fontFamily={fontFamily}
             fontSize="90"

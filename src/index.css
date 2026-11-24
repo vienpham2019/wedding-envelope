@@ -1,11 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Italianno&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Neonderthaw&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=The+Nautigal:wght@400;700&family=WindSong:wght@400;500&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Hurricane&family=The+Nautigal:wght@400;700&family=WindSong:wght@400;500&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Arizonia&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Arizonia&family=Corinthia:wght@400;700&family=Great+Vibes&display=swap&family=Hurricane&family=Italianno&family=Neonderthaw&family=Playfair+Display:wght@400;500;600&family=The+Nautigal:wght@400;700&family=WindSong:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -14,6 +9,11 @@
   --font-Neonderthaw: "Neonderthaw";
   --font-TheNautigal: "The Nautigal";
   --font-Hurricane: "Hurricane";
+  --font-Pinyon-Script: "Pinyon Script", cursive;
+  --font-great-vibes: "Great Vibes", cursive;
+  --font-pinyon-script: "Pinyon Script", cursive;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-cormorant-garamond: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {

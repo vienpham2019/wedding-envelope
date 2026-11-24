@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import MusicButtonBorder from "../../images/MusicButtonBorder.png";
 import borderLeaf from "../../images/MusicButtonFlower.png";
 import {
   MdMusicOff,

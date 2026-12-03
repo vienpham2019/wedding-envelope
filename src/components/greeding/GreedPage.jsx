@@ -7,12 +7,10 @@ import wreathFrameBottomRight from "../../images/wreathFrameBottomRight.png";
 import butterfly from "../../images/Peach Butterfly with Golden Flight Trail.png";
 import paperSplash from "../../images/Beige Watercolor Paper Splash.png";
 import stamp from "../../images/Vintage Botanical Postage Stamp Duo.png";
-import divider1 from "../../images/divider1.png";
 import divider2 from "../../images/divider2.png";
 import divider3 from "../../images/divider3.png";
 import divider4 from "../../images/divider4.png";
 import Envelope from "./Envelope";
-import HeartDivider from "../divider/HeartDivider";
 import WeddingNames from "./WeddingName";
 
 export default function GreedPage() {
@@ -20,7 +18,7 @@ export default function GreedPage() {
     <main
       className="
      flex items-center justify-center xl:pt-0 pt-10
-    relative  w-full overflow-hidden bg-[#F7EBD6]
+    relative  w-full overflow-hidden 
     h-screen
     lg:min-h-[1000px]
     "

@@ -4,11 +4,15 @@ import church from "../../images/church.png";
 import rings from "../../images/wedding-rings.png";
 import leftBotanical from "../../images/botanical-left.png";
 import rightBotanical from "../../images/botanical-right.png";
-import bgSilkL from "../../images/Ivory and Gold Silk Border Left.png";
-import bgSilkR from "../../images/Ivory and Gold Silk Border Right.png";
 import bgBow from "../../images/Ivory Champagne Satin Bow Ribbon.png";
-import bgSilkBorderR from "../../images/silk-right-transparentR.png";
-import bgSilkBorderL from "../../images/silk-right-transparentL.png";
+import bgSilkBorderR from "../../images/silk-right-natural-flow.webp";
+import bgSilkBorderL from "../../images/silk-left-natural-flow.webp";
+
+import banner1 from "../../images/banner-royal-golden-glow.webp";
+import banner2 from "../../images/Banner 2.png";
+
+import detailBackground from "../../images/Elegant Ivory Damask Ribbon Frame.png";
+import backgroundDivide from "../../images/Elegant Ivory Floral Ribbon Ornament.png";
 
 const families = [
   {
@@ -80,6 +84,17 @@ function FamilyCard({ family }) {
         "
       >
         {/* Botanical decoration */}
+
+        <div className="relative w-[12rem] h-[2rem]">
+          <p
+            className="   text-[13px]
+          font-semibold leading-tight
+          absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap"
+          >
+            {family.title}
+          </p>
+          <img src={banner2} alt="" className="w-full h-full" />
+        </div>
         <img
           src={family.botanical}
           alt=""
@@ -89,20 +104,6 @@ function FamilyCard({ family }) {
             ${family.side === "left" ? "right-[95%]" : "left-[95%]"}
           `}
         />
-
-        <h3
-          className="
-            whitespace-nowrap
-            text-[clamp(12px,3cqw,27px)]
-            font-bold leading-none
-            rounded-full
-         [background:linear-gradient(145deg,#FFF9EE,#F5DFC0_45%,#FFF5E6_75%,#F1D6AE)_padding-box,linear-gradient(135deg,#FFF8DF,#B78132,#F9DF9B,#CA9442)_border-box]
- shadow-[inset_0_0_0_1px_#FFF8EB,inset_0_3px_2px_#FFFFFF90,0_2px_0_#C19758,0_2px_2px_#875E3826]
-    px-6 py-2
-          "
-        >
-          {family.title}
-        </h3>
       </div>
 
       {/* Parents */}
@@ -171,19 +172,15 @@ function CeremonyCard({ ceremony }) {
 
       {/* Time label */}
 
-      <div
-        className="
-          mt-[1.4cqw] w-[95%]
-          py-2
-          rounded-full
-     [background:linear-gradient(145deg,#FFF9EE,#F5DFC0_45%,#FFF5E6_75%,#F1D6AE)_padding-box,linear-gradient(135deg,#FFF8DF,#B78132,#F9DF9B,#CA9442)_border-box]
- shadow-[inset_0_0_0_1px_#FFF8EB,inset_0_3px_2px_#FFFFFF90,0_2px_0_#C19758,0_2px_2px_#875E3826]
-          text-[clamp(16px,2.7cqw,24px)]
+      <div className="relative">
+        <p
+          className="   text-[18px]
           font-semibold leading-tight
-          shadow-[0_2px_3px_#A77A4330]
-        "
-      >
-        Vào lúc {ceremony.time}
+          absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap"
+        >
+          Vào lúc {ceremony.time}
+        </p>
+        <img src={banner1} alt="" />
       </div>
 
       {/* Location */}
@@ -207,21 +204,44 @@ export default function WeddingDetails() {
   return (
     <section
       className="
-      mt-20
+      py-25
         relative mx-auto w-full max-w-[900px]
-        [container-type:inline-size]
         font-cormorant-garamond
-        text-[#65351F]
+        text-[#65351F] 
        "
     >
-      <img
+      <div
+        className="
+            absolute inset-0 
+          pointer-events-none
+            bg-[length:100%_100%]
+           bg-no-repeat
+          opacity-70
+          mb-2
+          [mask-image:linear-gradient(to_top,black_0%,black_95%,transparent_100%)]
+          "
+        style={{
+          backgroundImage: `url(${detailBackground})`,
+        }}
+      />
+      {/* <img
+        src={backgroundDivide}
+        alt=""
+        className="  absolute -bottom-17
+          left-1/2 -translate-x-1/2
+          w-full max-w-none
+          pointer-events-none opacity-95 z-5 -rotate-z-5
+          [mask-image:linear-gradient(to_right,transparent_2%,black_15%,black_75%,transparent_100%)]
+          "
+      /> */}
+      {/* <img
         src={bgBow}
         alt=""
         className="
     pointer-events-none
     absolute -top-24
     left-1/2 -translate-x-1/2
-    h-[5rem] w-auto max-w-none
+    h-[5rem] w-auto max-w-full
     [mask-image:linear-gradient(to_right,transparent_0%,black_25%,black_75%,transparent_100%)]
     opacity-80
   "
@@ -235,11 +255,11 @@ export default function WeddingDetails() {
         src={bgSilkBorderL}
         alt=""
         className="absolute rotate-x-0 -top-20 right-0 w-[28rem] h-auto [mask-image:linear-gradient(to_top,black_0%,black_75%,transparent_100%)] opacity-60"
-      />{" "}
+      />{" "} */}
       {/* Family information */}
       <div
         className="
-          relative flex flex-wrap justify-center
+          relative flex justify-center
           gap-3 px-[4cqw]
         "
       >

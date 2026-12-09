@@ -1,11 +1,12 @@
-import dateTag from "../../images/Elegant Gold-Trimmed Ornate Hang Tag.png";
+import dateTag from "../../images/wedding-tag-continuous-sway-bright-sparkle.webp";
 import heroPhoto from "../../images/Golden-Hour Garden Wedding Stroll.png";
-import paperclip from "../../images/Shiny Gold Paperclip.png";
-import cornerFlower from "../../images/Ivory Floral Bouquet with Satin Ribbon.png";
-import cornerTopFlower from "../../images/Elegant Ivory Floral Corner Spray.png";
+import cornerFlower from "../../images/ivory-floral-stronger.webp";
+import cornerTopFlower from "../../images/ivory-corner-independent-leaf-wind.webp";
 import DividerWedding1 from "../../images/DividerWedding1.png";
 import DividerWedding2 from "../../images/DividerWedding2.png";
 import WeddingBackground from "./WeddingBackground";
+import backgroundImg from "../../images/Elegant Ivory Silk Wedding Background.png";
+import backgroundDivide from "../../images/Elegant Lily and Satin Ribbon Divider.png";
 
 function WeddingNames() {
   return (
@@ -84,7 +85,7 @@ function WeddingPhoto() {
           alt=""
           className=" -rotate-[6deg]
         -top-[1rem] -left-[3rem]
-        w-[75px] absolute"
+        w-[6rem] absolute"
         />
         <img
           src={heroPhoto}
@@ -110,7 +111,7 @@ function WeddingPhoto() {
         className="
           pointer-events-none absolute
           -bottom-12 -right-12
-          w-[14rem]
+          w-[15rem]
           sm:w-[170px] lg:w-[20rem]
         "
       />
@@ -125,7 +126,27 @@ export default function WeddingHero() {
         relative p-3 
       "
     >
-      <WeddingBackground />
+      {/* <WeddingBackground /> */}
+      <div
+        className="
+                  absolute inset-0 
+                pointer-events-none
+                bg-[length:100%_100%] bg-no-repeat
+                opacity-70
+                [mask-image:linear-gradient(to_bottom,black_0%,black_90%,transparent_100%)]
+                "
+        style={{
+          backgroundImage: `url(${backgroundImg})`,
+        }}
+      />
+      <img
+        src={backgroundDivide}
+        alt=""
+        className="  absolute -bottom-23
+    left-1/2 -translate-x-1/2
+    w-full max-w-none
+    pointer-events-none opacity-90 z-5"
+      />
       <div
         className="
           mx-auto grid max-w-[1700px]
@@ -137,8 +158,8 @@ export default function WeddingHero() {
         "
       >
         <div className="flex flex-col items-center gap-2">
-          <img src={DividerWedding1} alt="" className="w-30 opacity-65" />
-          <div className="flex gap-3 items-center">
+          {/* <img src={DividerWedding1} alt="" className="w-30 opacity-65" /> */}
+          <div className="flex gap-3 items-center mt-15">
             <span className="w-15 h-[2px] bg-gradient-to-l from-[#875E38] to-transparent opacity-30" />
             <p className="whitespace-nowrap text-[clamp(0.7rem,3vw,0.9rem)] tracking-[0.6em] text-[#875E38] z-1">
               THE WEDDING OF

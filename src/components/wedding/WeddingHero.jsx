@@ -1,12 +1,14 @@
-import dateTag from "../../images/wedding-tag-continuous-sway-bright-sparkle.webp";
-import heroPhoto from "../../images/Golden-Hour Garden Wedding Stroll.png";
-import cornerFlower from "../../images/ivory-floral-stronger.webp";
-import cornerTopFlower from "../../images/ivory-corner-independent-leaf-wind.webp";
-import DividerWedding1 from "../../images/DividerWedding1.png";
+import dateTag from "../../images/Ornate Cream Tag with Gold Flourishes.png";
+import heroPhoto from "../../images/Wedding Couple Beneath Floral Arch.png";
+import cornerTopFlower from "../../images/ivory-corner.png";
+import flowerCluster1 from "../../images/ivory-corner-cluster1.png";
+import flowerCluster2 from "../../images/ivory-corner-cluster2.png";
+import cornerFlower from "../../images/ivory-floral-stronger-balanced.png";
 import DividerWedding2 from "../../images/DividerWedding2.png";
-import WeddingBackground from "./WeddingBackground";
 import backgroundImg from "../../images/Elegant Ivory Silk Wedding Background.png";
 import backgroundDivide from "../../images/Elegant Lily and Satin Ribbon Divider.png";
+
+import { motion } from "framer-motion";
 
 function WeddingNames() {
   return (
@@ -80,31 +82,91 @@ function WeddingPhoto() {
           shadow-[0_11px_20px_rgba(93,61,29,0.58)]
         "
       >
-        <img
-          src={dateTag}
-          alt=""
-          className=" -rotate-[6deg]
-        -top-[1rem] -left-[3rem]
-        w-[6rem] absolute"
-        />
+        <div
+          className="
+    absolute -left-[3rem] w-[6rem]
+    origin-top
+    animate-[tagSwing_4s_ease-in-out_infinite]
+  "
+        >
+          <img src={dateTag} alt="" className="w-full" />
+
+          <div
+            className="
+      absolute bottom-0 w-full h-[80%]
+      text-center font-cormorant-garamond
+      pointer-events-none
+      golden-glow
+    "
+          >
+            {/* Month */}
+            <div className="w-full mt-4 ">
+              <p className="text-[0.8rem] font-semibold tracking-wider">
+                THÁNG
+              </p>
+              <p className="text-[2.4rem] font-semibold leading-0 mt-2">04</p>
+            </div>
+
+            {/* Days */}
+            <div className=" w-full flex flex-col text-center items-center mt-10">
+              <p className="text-[2.1rem] font-bold leading-0 ">10</p>
+
+              <p className="text-[1.1rem] leading-0 mt-6 ">&</p>
+
+              <p className="text-[2.1rem] font-bold leading-0 mt-5">11</p>
+              <p className=" w-full text-[0.9rem] font-semibold tracking-[0.15em] mt-3">
+                2027
+              </p>
+            </div>
+          </div>
+        </div>
         <img
           src={heroPhoto}
           alt="Wedding couple"
           className="aspect-[5/6] w-full object-cover sm:aspect-[5/4] z-20 "
         />
       </div>
+      <motion.img
+        src={flowerCluster1}
+        alt=""
+        className="pointer-events-none absolute
+          top-4 -left-15
+          w-[70px]"
+        style={{ transformOrigin: "top right" }}
+        animate={{ rotate: [0, 2.2, -1, 1.8, 1] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.img
+        src={flowerCluster2}
+        alt=""
+        className="pointer-events-none absolute
+          -top-14 -left-2
+          w-[40px]"
+        style={{ transformOrigin: "bottom center" }}
+        animate={{ rotate: [1, 2.2, -3, 1.8, 1] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
       <img
         src={cornerTopFlower}
         alt=""
         className="
           pointer-events-none absolute
           -top-12 -left-13
-          w-[150px]
-          sm:w-[170px] lg:w-[15rem]
+          w-[130px]
           
         "
       />
 
+      <motion.img
+        src={flowerCluster2}
+        alt=""
+        className="pointer-events-none absolute
+           -bottom-1 right-8 rotate-180
+          w-[40px]"
+        style={{ transformOrigin: "bottom center" }}
+        animate={{ rotate: [1, 2.2, -3, 1.8, 1] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
       <img
         src={cornerFlower}
         alt=""
@@ -112,7 +174,6 @@ function WeddingPhoto() {
           pointer-events-none absolute
           -bottom-12 -right-12
           w-[15rem]
-          sm:w-[170px] lg:w-[20rem]
         "
       />
     </div>

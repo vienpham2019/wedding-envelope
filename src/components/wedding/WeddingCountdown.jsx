@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import countdownBg from "../../images/royal-countdown-corner-light-flow.webp";
+import countdownBg from "../../images/Elegant Vintage Wedding Countdown Frame.png";
 
 import { memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";

@@ -1,6 +1,7 @@
 import WeddingCountdown from "./WeddingCountdown";
 import WeddingDetails from "./WeddingDetail";
 import WeddingHero from "./WeddingHero";
+import WeddingPhotoCollage from "./WeddingPhotoCollage";
 import WeddingTimeline from "./WeddingTimeline";
 
 const WeddingInvitation = () => {
@@ -9,6 +10,7 @@ const WeddingInvitation = () => {
       <WeddingHero />
       <WeddingDetails />
       <WeddingTimeline />
+      <WeddingPhotoCollage />
       <WeddingCountdown />
     </div>
   );

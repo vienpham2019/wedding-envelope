@@ -4,15 +4,11 @@ import church from "../../images/church.png";
 import rings from "../../images/wedding-rings.png";
 import leftBotanical from "../../images/botanical-left.png";
 import rightBotanical from "../../images/botanical-right.png";
-import bgBow from "../../images/Ivory Champagne Satin Bow Ribbon.png";
-import bgSilkBorderR from "../../images/silk-right-natural-flow.webp";
-import bgSilkBorderL from "../../images/silk-left-natural-flow.webp";
 
-import banner1 from "../../images/banner-royal-golden-glow.webp";
+import banner1 from "../../images/Ivory Champagne Floral Ornamental Banner.png";
 import banner2 from "../../images/Banner 2.png";
 
 import detailBackground from "../../images/Elegant Ivory Damask Ribbon Frame.png";
-import backgroundDivide from "../../images/Elegant Ivory Floral Ribbon Ornament.png";
 
 const families = [
   {
@@ -176,11 +172,11 @@ function CeremonyCard({ ceremony }) {
         <p
           className="   text-[18px]
           font-semibold leading-tight
-          absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap"
+          absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap tabular-nums lining-nums"
         >
           Vào lúc {ceremony.time}
         </p>
-        <img src={banner1} alt="" />
+        <img src={banner1} />
       </div>
 
       {/* Location */}

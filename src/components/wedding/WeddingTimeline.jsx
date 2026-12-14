@@ -1,10 +1,10 @@
-import titleImage from "../../images/thoi-gian-chuong-trinh-web-optimized.webp";
-import ribbonImage from "../../images/ivory_champagne_ribbon_animated.webp";
-import timelineBannerImage1 from "../../images/wedding-timeline-tag-animated.webp";
-import timelineBannerImage2 from "../../images/wedding-timeline-tag-2-animated.webp";
-import timelineBannerImage3 from "../../images/wedding-timeline-tag-3-animated.webp";
-import timelineBannerImage4 from "../../images/wedding-timeline-tag-4-animated.webp";
-import timelineBannerImage5 from "../../images/wedding-timeline-tag-5-animated.webp";
+import titleImage from "../../images/Elegant Wedding Program Ribbon.png";
+import ribbonImage from "../../images/ivory_champagne_ribbon.png";
+import timelineBannerImage1 from "../../images/wedding-timeline-tag-1.png";
+import timelineBannerImage2 from "../../images/wedding-timeline-tag-2.png";
+import timelineBannerImage3 from "../../images/wedding-timeline-tag-3.png";
+import timelineBannerImage4 from "../../images/wedding-timeline-tag-4.png";
+import timelineBannerImage5 from "../../images/wedding-timeline-tag-5.png";
 import timelineBackground from "../../images/Warm Peach Damask with Ivory Florals.png";
 import {
   UsersRound,

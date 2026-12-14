@@ -170,3 +170,44 @@ body {
 .wedding-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #a87536;
 }
+
+/* Animation */
+
+@keyframes tagSwing {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+.golden-glow {
+  background: linear-gradient(
+    to bottom,
+    #886735 35%,
+    #c5a46b 44%,
+    #fff7d0 50%,
+    #d9ba7c 56%,
+    #886735 65%
+  );
+
+  background-size: 100% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: verticalGlow 10s ease-in-out infinite;
+}
+
+@keyframes verticalGlow {
+  0% {
+    background-position: 50% 100%;
+  }
+
+  65%,
+  100% {
+    background-position: 50% 0%;
+  }
+}

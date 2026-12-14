@@ -417,7 +417,7 @@ export default function MusicFrame() {
     </>
   );
   return (
-    <div className="fixed bottom-1 left-1 md:bottom-8 md:left-8 z-50">
+    <div className="fixed bottom-2 left-1 z-50">
       <motion.div
         initial={false}
         animate={isOpen ? "open" : "closed"}

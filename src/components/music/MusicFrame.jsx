@@ -234,8 +234,15 @@ export default function MusicFrame() {
       const source = context.createMediaElementSource(audio);
       const analyserNode = context.createAnalyser();
 
-      analyserNode.fftSize = 512;
-      analyserNode.smoothingTimeConstant = 0.8;
+      // Better frequency resolution
+      analyserNode.fftSize = 2048;
+
+      // More responsive movement
+      analyserNode.smoothingTimeConstant = 0.45;
+
+      // Wider range for byte frequency data
+      analyserNode.minDecibels = -100;
+      analyserNode.maxDecibels = -10;
 
       source.connect(analyserNode);
       analyserNode.connect(context.destination);
@@ -433,14 +440,16 @@ export default function MusicFrame() {
           mass: 0.9,
         }}
         className={`
-            relative
-        overflow-visible
-         border-2 border-[#C9924D]/70
-         bg-gradient-to-r from-[#FFF8EB] to-[#EAC99A]
-          text-[#956323]
-          ring-1 ring-white/70
-         rounded-[2rem]
-         shadow-lg
+             relative
+  overflow-visible
+  bg-gradient-to-r
+  from-[#FFF8EB]/30
+  to-[#EAC99A]/20
+  backdrop-blur-md
+  text-[#956323]
+  ring-1 ring-white/50
+  rounded-[2rem]
+  shadow-[0_4px_15px_rgba(201,146,77,0.15)]
         `}
         style={{
           // Animate size using CSS responsive values
@@ -491,21 +500,15 @@ export default function MusicFrame() {
               "
               aria-label="Open music player"
             >
-              <img
-                src={borderLeaf}
-                alt=""
-                className="absolute w-[2.4rem] -left-5 top-5 z-10"
-              />
               {volume === 0 ? (
                 <IoVolumeMute size={20} />
               ) : playing ? (
                 <div className="relative flex flex-col w-full h-full items-center justify-center">
-                  <PiMusicNoteFill size={20} />
-                  <div class="w-[70%] h-[40%]">
+                  <div class="w-[60%] h-[50%]">
                     <MusicVisualizer
                       analyser={analyser}
                       isPlaying={playing}
-                      barCount={8}
+                      barCount={6}
                     />
                   </div>
                 </div>

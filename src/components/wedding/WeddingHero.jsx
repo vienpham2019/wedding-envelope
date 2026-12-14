@@ -1,5 +1,5 @@
 import dateTag from "../../images/Ornate Cream Tag with Gold Flourishes.png";
-import heroPhoto from "../../images/Wedding Couple Beneath Floral Arch.png";
+import heroPhoto from "../../images/Romantic Garden Wedding Portrait.png";
 import cornerTopFlower from "../../images/ivory-corner.png";
 import flowerCluster1 from "../../images/ivory-corner-cluster1.png";
 import flowerCluster2 from "../../images/ivory-corner-cluster2.png";
@@ -84,12 +84,12 @@ function WeddingPhoto() {
       >
         <div
           className="
-    absolute -left-[3rem] w-[6rem]
+    absolute -left-[4rem] w-[6rem]
     origin-top
     animate-[tagSwing_4s_ease-in-out_infinite]
   "
         >
-          <img src={dateTag} alt="" className="w-full" />
+          <img src={dateTag} alt="" />
 
           <div
             className="

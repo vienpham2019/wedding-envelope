@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import countdownBg from "../../images/Elegant Vintage Wedding Countdown Frame.png";
-
+import backgroundImage from "../../images/Ornate Ivory Parchment with Gold Ribbons.png";
 import { memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import WeddingThankYou from "./WeddingThankYou";
 
 const RollingDigit = memo(function RollingDigit({ digit }) {
   return (
@@ -72,7 +73,21 @@ export default function WeddingCountdown({ targetDate = WEDDING_DATE }) {
   const positions = [21.2, 41.7, 61.3, 80.6];
 
   return (
-    <section className="flex w-full flex-col items-center mt-10">
+    <section className="relative flex w-full flex-col items-center py-13">
+      <div
+        className="
+                  absolute inset-0 
+                pointer-events-none
+                  bg-[length:100%_100%]
+                 bg-no-repeat
+                opacity-70
+                mb-2
+                [mask-image:linear-gradient(to_top,black_0%,black_95%,transparent_100%)]
+                "
+        style={{
+          backgroundImage: `url(${backgroundImage})`,
+        }}
+      />
       {/* Title */}
       <div className="flex w-full items-center justify-center gap-3 z-10">
         <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#875E38]" />
@@ -110,6 +125,7 @@ export default function WeddingCountdown({ targetDate = WEDDING_DATE }) {
           </div>
         ))}
       </div>
+      <WeddingThankYou />
     </section>
   );
 }
